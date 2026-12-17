@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>AI Outputs | ProjectPilot</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+
+        <div class="logo">
+            ProjectPilot
+        </div>
+
+        <div class="nav-links">
+
+            <a href="/dashboard">
+                Dashboard
+            </a>
+
+            <a href="/my-projects">
+                My Projects
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- AI Outputs Page -->
+    <main class="ai-outputs-list-page">
+
+        <div class="ai-outputs-list-container">
+
+            <!-- Header -->
+            <section class="ai-outputs-list-header">
+
+                <div class="ai-output-list-icon">
+                    🤖
+                </div>
+
+                <div>
+
+                    <span class="workspace-label">
+                        PROJECTPILOT AI AGENT
+                    </span>
+
+                    <h1>
+                        AI Outputs
+                    </h1>
+
+                    <p>
+                        View the AI-generated outputs created for your projects.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- Output List -->
+            <section class="ai-outputs-list-card">
+
+                <div class="ai-outputs-list-top">
+
+                    <div>
+
+                        <span class="result-label">
+                            GENERATED RESULTS
+                        </span>
+
+                        <h2>
+                            AI Development Outputs
+                        </h2>
+
+                    </div>
+
+                    <span class="output-count">
+                        {{ outputs|length }} Outputs
+                    </span>
+
+                </div>
+
+
+                {% if outputs %}
+
+                    <div class="ai-output-items">
+
+                        {% for output in outputs %}
+
+                            <a href="/ai-output/{{ output.id }}"
+                               class="ai-output-item">
+
+                                <div class="ai-output-item-icon">
+                                    🤖
+                                </div>
+
+                                <div class="ai-output-item-info">
+
+                                    <h3>
+                                        {{ output.output_type }}
+                                    </h3>
+
+                                    <p>
+                                        Project ID:
+                                        {{ output.project_id }}
+                                    </p>
+
+                                    <small>
+                                        {{ output.created_at }}
+                                    </small>
+
+                                </div>
+
+                            </a>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% else %}
+
+                    <div class="no-ai-outputs">
+
+                        <div class="no-output-icon">
+                            🤖
+                        </div>
+
+                        <h3>
+                            No AI Outputs Yet
+                        </h3>
+
+                        <p>
+                            AI-generated results will appear here
+                            after the development workflow is completed.
+                        </p>
+
+                    </div>
+
+                {% endif %}
+
+            </section>
+
+
+            <!-- Back -->
+            <div class="ai-outputs-actions">
+
+                <a href="/dashboard"
+                   class="back-workspace-btn">
+
+                    ← Back to Dashboard
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>

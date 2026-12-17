@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Settings - ProjectPilot</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="{% if dark_mode %}dark-mode{% endif %}">
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">
+            ProjectPilot
+        </div>
+
+        <div class="nav-links">
+            <a href="/dashboard">Dashboard</a>
+            <a href="/my_projects">My Projects</a>
+            <a href="/">New Project</a>
+        </div>
+    </nav>
+
+
+    <!-- Settings Page -->
+    <main class="settings-page">
+
+        <div class="settings-header">
+            <h1>Settings</h1>
+            <p>
+                Manage your ProjectPilot account, AI configuration and project preferences.
+            </p>
+        </div>
+
+
+        <!-- Account Settings -->
+        <section class="settings-card account-card">
+
+            <div class="settings-card-header">
+                <div>
+                    <h2>Account Settings</h2>
+                    <p>Manage your account information.</p>
+                </div>
+            </div>
+            <div class="settings-row">
+    <div>
+        <strong>Name</strong>
+        <span>{{ user.name }}</span>
+    </div>
+
+    <button
+        type="button"
+        class="settings-btn"
+        onclick="toggleSettingsForm('nameForm')">
+        Edit
+    </button>
+</div>
+
+<div id="nameForm" class="settings-edit-box" style="display:none;">
+
+    <form method="POST" action="/update-name">
+
+        <label>New Name</label>
+
+        <input
+            type="text"
+            name="new_name"
+            value="{{ user.name }}"
+            required
+        >
+
+        <button type="submit" class="settings-save-btn">
+            Save Name
+        </button>
+
+    </form>
+
+</div>
+           <div class="settings-row">
+    <div>
+        <strong>Email</strong>
+        <span>{{ user.email }}</span>
+    </div>
+
+    <button
+        type="button"
+        class="settings-btn"
+        onclick="toggleSettingsForm('emailForm')">
+        Edit
+    </button>
+</div>
+
+<div id="emailForm" class="settings-edit-box" style="display:none;">
+
+    <form method="POST" action="/update-email">
+
+        <label>New Email</label>
+
+        <input
+            type="email"
+            name="new_email"
+            value="{{ user.email }}"
+            required
+        >
+
+        <button type="submit" class="settings-save-btn">
+            Save Email
+        </button>
+
+    </form>
+
+</div>
+            <div class="settings-row">
+    <div>
+        <strong>Password</strong>
+        <span>••••••••</span>
+    </div>
+
+    <button
+        type="button"
+        class="settings-btn"
+        onclick="toggleSettingsForm('passwordForm')">
+        Change
+    </button>
+</div>
+
+<div id="passwordForm" class="settings-edit-box" style="display:none;">
+
+    <form method="POST" action="/change-password">
+
+        <label>Current Password</label>
+
+        <input
+            type="password"
+            name="current_password"
+            placeholder="Enter current password"
+            required
+        >
+
+        <label>New Password</label>
+
+        <input
+            type="password"
+            name="new_password"
+            placeholder="Enter new password"
+            required
+        >
+
+        <label>Confirm New Password</label>
+
+        <input
+            type="password"
+            name="confirm_password"
+            placeholder="Confirm new password"
+            required
+        >
+
+        <button type="submit" class="settings-save-btn">
+            Change Password
+        </button>
+
+    </form>
+
+</div>
+
+        <!-- AI Configuration -->
+        <section class="settings-card ai-card">
+
+            <div class="settings-card-header">
+                <div>
+                    <h2>AI Configuration</h2>
+                    <p>Configuration used by the ProjectPilot AI development agent.</p>
+                </div>
+            </div>
+
+            <div class="settings-row">
+                <div>
+                    <strong>AI Provider</strong>
+                    <span>Google Gemini</span>
+                </div>
+
+                <span class="status-badge">Connected</span>
+            </div>
+
+            <div class="settings-row">
+                <div>
+                    <strong>AI Model</strong>
+                    <span>Gemini Flash</span>
+                </div>
+            </div>
+
+            <div class="settings-row">
+                <div>
+                    <strong>API Key</strong>
+                    <span>Protected for security</span>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- Project Preferences -->
+        <section class="settings-card preferences-card">
+
+    <div class="settings-card-header">
+        <div>
+            <h2>Project Preferences</h2>
+            <p>
+                Control how ProjectPilot handles generated project outputs.
+            </p>
+        </div>
+    </div>
+
+
+    <!-- Auto Save AI Outputs -->
+
+    <div class="settings-row">
+
+        <div>
+            <strong>Auto Save AI Outputs</strong>
+
+            <span>
+                Automatically save generated outputs to the database.
+            </span>
+        </div>
+
+        <label class="toggle">
+
+            <input
+                type="checkbox"
+                name="auto_save_outputs"
+                id="autoSaveToggle"
+                {% if auto_save_outputs %}checked{% endif %}
+                onchange="updatePreference('auto_save_outputs', this.checked)"
+            >
+
+            <span class="slider"></span>
+
+        </label>
+
+    </div>
+
+
+    <!-- Sequential AI Development -->
+
+    <div class="settings-row">
+
+        <div>
+            <strong>Sequential AI Development</strong>
+
+            <span>
+                Generate development stages in sequence.
+            </span>
+        </div>
+
+        <label class="toggle">
+
+            <input
+                type="checkbox"
+                name="sequential_ai"
+                id="sequentialToggle"
+                {% if sequential_ai %}checked{% endif %}
+                onchange="updatePreference('sequential_ai', this.checked)"
+            >
+
+            <span class="slider"></span>
+
+        </label>
+
+    </div>
+
+</section>
+
+        <!-- System Information -->
+        <section class="settings-card system-card">
+
+            <div class="settings-card-header">
+                <div>
+                    <h2>System Information</h2>
+                    <p>Technical information about ProjectPilot.</p>
+                </div>
+            </div>
+
+            <div class="settings-info-grid">
+
+                <div>
+                    <strong>Application</strong>
+                    <span>ProjectPilot</span>
+                </div>
+
+                <div>
+                    <strong>Version</strong>
+                    <span>1.0</span>
+                </div>
+
+                <div>
+                    <strong>Backend</strong>
+                    <span>Python Flask</span>
+                </div>
+
+                <div>
+                    <strong>Database</strong>
+                    <span>MySQL</span>
+                </div>
+
+                <div>
+                    <strong>AI Technology</strong>
+                    <span>Google Gemini</span>
+                </div>
+
+            </div>
+
+        </section>
+        <!-- Appearance -->
+
+<section class="settings-card appearance-card">
+
+    <div class="settings-card-header">
+        <div>
+            <h2>Appearance</h2>
+            <p>
+                Choose how ProjectPilot looks on your screen.
+            </p>
+        </div>
+    </div>
+
+    <div class="settings-row">
+
+        <div>
+            <strong>Dark Mode</strong>
+
+            <span>
+                Switch between light and dark appearance.
+            </span>
+        </div>
+
+        <label class="toggle">
+
+            <input
+                type="checkbox"
+                id="darkModeToggle"
+                onchange="toggleDarkMode(this.checked)"
+            >
+
+            <span class="slider"></span>
+
+        </label>
+
+    </div>
+
+</section>
+<!-- Notifications -->
+
+<section class="settings-card notifications-card">
+
+    <div class="settings-card-header">
+        <div>
+            <h2>Notifications</h2>
+            <p>
+                Control notifications from ProjectPilot.
+            </p>
+        </div>
+    </div>
+
+    <div class="settings-row">
+
+        <div>
+            <strong>Notifications</strong>
+
+            <span>
+                Receive notifications about project activities and AI generation.
+            </span>
+        </div>
+
+        <label class="toggle">
+
+            <input
+                type="checkbox"
+                id="notificationsToggle"
+                {% if notifications %}checked{% endif %}
+                onchange="updatePreference('notifications', this.checked)"
+            >
+
+            <span class="slider"></span>
+
+        </label>
+
+    </div>
+
+</section>
+
+<!-- Account Actions -->
+
+<section class="settings-card actions-card">
+
+    <div class="settings-card-header">
+        <div>
+            <h2>Account Actions</h2>
+            <p>
+                Manage your ProjectPilot account session.
+            </p>
+        </div>
+    </div>
+
+    <div class="settings-row">
+
+        <div>
+            <strong>Logout</strong>
+
+            <span>
+                Sign out of your ProjectPilot account.
+            </span>
+        </div>
+
+        <a href="/logout" class="settings-btn logout-btn">
+            Logout
+        </a>
+
+    </div>
+
+</section>
+
+    </main>
+    <script>
+
+function toggleSettingsForm(formId) {
+
+    const form = document.getElementById(formId);
+
+    if (form.style.display === "none") {
+        form.style.display = "block";
+    } else {
+        form.style.display = "none";
+    }
+
+}
+function updatePreference(setting, value) {
+
+    fetch("/update-setting", {
+
+        method: "POST",
+
+        headers: {
+            "Content-Type": "application/json"
+        },
+
+        body: JSON.stringify({
+            setting: setting,
+            value: value
+        })
+
+    })
+    .then(response => response.json())
+    .then(data => {
+
+        if (!data.success) {
+
+            alert("Unable to save setting.");
+
+        }
+
+    })
+    .catch(error => {
+
+        console.error("Settings Error:", error);
+
+        alert("Unable to save setting.");
+
+    });
+
+}
+function toggleDarkMode(enabled) {
+
+    if (enabled) {
+        document.body.classList.add("dark-mode");
+    } else {
+        document.body.classList.remove("dark-mode");
+    }
+
+    updatePreference("dark_mode", enabled);
+
+}
+</script>
+
+</body>
+</html>

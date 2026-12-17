@@ -1,0 +1,1554 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {{ project.project_title }} | ProjectPilot
+    </title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     NAVIGATION
+===================================================== -->
+
+<nav class="navbar">
+
+    <div class="logo">
+        ProjectPilot
+    </div>
+
+    <div class="nav-links">
+
+        <a href="/">
+            Home
+        </a>
+
+        <a href="/dashboard">
+            Dashboard
+        </a>
+
+    </div>
+
+</nav>
+
+
+
+<!-- =====================================================
+     WORKSPACE
+===================================================== -->
+
+<main class="workspace-page">
+
+    <div class="workspace-container">
+
+
+        <!-- BACK -->
+
+        <a href="/dashboard"
+           class="workspace-back">
+
+            ← Back to Dashboard
+
+        </a>
+
+
+
+        <!-- =================================================
+             PROJECT HEADER
+        ================================================== -->
+
+        <section class="workspace-hero">
+
+            <div class="workspace-hero-main">
+
+
+                <div class="workspace-ai-icon">
+
+                    ✦
+
+                </div>
+
+
+                <div class="workspace-title">
+
+                    <div class="workspace-eyebrow">
+
+                        PROJECTPILOT
+                        <span>/</span>
+                        AI DEVELOPMENT WORKSPACE
+
+                    </div>
+
+
+                    <h1>
+                        {{ project.project_title }}
+                    </h1>
+
+
+                    <p>
+                        {{ project.project_goal }}
+                    </p>
+
+                </div>
+
+
+                <div class="workspace-status">
+
+                    <span class="status-dot"></span>
+
+                    <span>
+                        {{ project.status }}
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- PROJECT META -->
+
+            <div class="workspace-meta">
+
+
+                <div class="workspace-meta-item">
+
+                    <div class="meta-icon">
+                        ✦
+                    </div>
+
+                    <div>
+
+                        <small>
+                            AI DEVELOPMENT
+                        </small>
+
+                        <strong>
+                            Autonomous Workflow
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="workspace-meta-item">
+
+                    <div class="meta-icon">
+                        9
+                    </div>
+
+                    <div>
+
+                        <small>
+                            AI STAGES
+                        </small>
+
+                        <strong>
+                            Development Pipeline
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="workspace-meta-item">
+
+                    <div class="meta-icon">
+                        ✓
+                    </div>
+
+                    <div>
+
+                        <small>
+                            PROJECT STATUS
+                        </small>
+
+                        <strong>
+                            {{ project.status }}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             DEVELOPMENT PROGRESS
+        ================================================== -->
+
+        <section class="progress-card">
+
+
+            <div class="progress-header">
+
+                <div>
+
+                    <h2>
+                        Development Progress
+                    </h2>
+
+                    <p>
+                        AI Agent workflow progress
+                    </p>
+
+                </div>
+
+
+                <strong class="progress-percentage">
+                    {{ project.progress or 0 }}%
+                </strong>
+
+            </div>
+
+<div class="progress-fill"></div>
+                
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =================================================
+             DEVELOPMENT WORKFLOW
+        ================================================== -->
+
+        <section class="workflow-area">
+
+
+            <div class="section-heading">
+
+                <div>
+
+                    <span>
+                        PROJECTPILOT AGENT
+                    </span>
+
+                    <h2>
+                        Development Workflow
+                    </h2>
+
+                </div>
+
+
+                <p>
+                    9 AI-powered development stages
+                </p>
+
+            </div>
+
+
+
+            <!-- IMPORTANT:
+                 ONLY THE 9 WORKFLOW CARDS
+                 ARE INSIDE THIS GRID
+            -->
+
+            <div class="workflow-list">
+
+
+                <!-- 01 -->
+
+                <div class="workflow-item">
+
+                    <div class="workflow-step">
+                        01
+                    </div>
+
+                    <div class="workflow-content">
+
+                        <h3>
+                            Project Analysis
+                        </h3>
+
+                        <p>
+                            Analyze the project objective and identify
+                            the core development requirements.
+                        </p>
+
+
+                        {% set analysis_output = ai_outputs
+                            | selectattr("output_type", "equalto", "Project Analysis")
+                            | list
+                            | first
+                        %}
+
+
+                        {% if analysis_output %}
+
+                            <div class="workflow-result">
+                                {{ analysis_output.content }}
+                            </div>
+
+                        {% else %}
+
+                            <span class="workflow-status">
+                                Pending
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- 02 -->
+
+                <div class="workflow-item">
+
+                    <div class="workflow-step">
+                        02
+                    </div>
+
+                    <div class="workflow-content">
+
+                        <h3>
+                            Requirement Generation
+                        </h3>
+
+                        <p>
+                            Generate functional and non-functional
+                            software requirements.
+                        </p>
+
+
+                        {% set requirements_output = ai_outputs
+                            | selectattr("output_type", "equalto", "Requirements")
+                            | list
+                            | first
+                        %}
+
+
+                        {% if requirements_output %}
+
+                            <div class="workflow-result">
+                                {{ requirements_output.content }}
+                            </div>
+
+                        {% else %}
+
+                            <span class="workflow-status">
+                                Pending
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- 03 -->
+
+                <div class="workflow-item">
+
+                    <div class="workflow-step">
+                        03
+                    </div>
+
+                    <div class="workflow-content">
+
+                        <h3>
+                            Task Decomposition
+                        </h3>
+
+                        <p>
+                            Break the software project into
+                            clear development tasks.
+                        </p>
+
+
+                        {% set tasks_output = ai_outputs
+                            | selectattr("output_type", "equalto", "Task Decomposition")
+                            | list
+                            | first
+                        %}
+
+
+                        {% if tasks_output %}
+
+                            <div class="workflow-result">
+                                {{ tasks_output.content }}
+                            </div>
+
+                        {% else %}
+
+                            <span class="workflow-status">
+                                Pending
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- 04 -->
+
+                <div class="workflow-item">
+
+                    <div class="workflow-step">
+                        04
+                    </div>
+
+                    <div class="workflow-content">
+
+                        <h3>
+                            Architecture Design
+                        </h3>
+
+                        <p>
+                            Design the overall software architecture
+                            and component structure.
+                        </p>
+
+
+                        {% set architecture_output = ai_outputs
+                            | selectattr("output_type", "equalto", "Architecture Design")
+                            | list
+                            | first
+                        %}
+
+
+                        {% if architecture_output %}
+
+                            <div class="workflow-result">
+                                {{ architecture_output.content }}
+                            </div>
+
+                        {% else %}
+
+                            <span class="workflow-status">
+                                Pending
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- 05 -->
+
+                <div class="workflow-item">
+
+                    <div class="workflow-step">
+                        05
+                    </div>
+
+                    <div class="workflow-content">
+
+                        <h3>
+                            Database Design
+                        </h3>
+
+                        <p>
+                            Design database tables, fields,
+                            keys and relationships.
+                        </p>
+
+
+                        {% set database_output = ai_outputs
+                            | selectattr("output_type", "equalto", "Database Design")
+                            | list
+                            | first
+                        %}
+
+
+                        {% if database_output %}
+
+                            <div class="workflow-result">
+                                {{ database_output.content }}
+                            </div>
+
+                        {% else %}
+
+                            <span class="workflow-status">
+                                Pending
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- 06 -->
+
+                <div class="workflow-item">
+
+                    <div class="workflow-step">
+                        06
+                    </div>
+
+                    <div class="workflow-content">
+
+                        <h3>
+                            Code Draft Generation
+                        </h3>
+
+                        <p>
+                            Generate a basic code draft and
+                            project structure.
+                        </p>
+
+
+                        {% set code_output = ai_outputs
+                            | selectattr("output_type", "equalto", "Code Draft")
+                            | list
+                            | first
+                        %}
+
+
+                        {% if code_output %}
+
+                            <div class="workflow-result">
+                                {{ code_output.content }}
+                            </div>
+
+                        {% else %}
+
+                            <span class="workflow-status">
+                                Pending
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- 07 -->
+
+                <div class="workflow-item">
+
+                    <div class="workflow-step">
+                        07
+                    </div>
+
+                    <div class="workflow-content">
+
+                        <h3>
+                            Test Case Generation
+                        </h3>
+
+                        <p>
+                            Generate practical test cases for
+                            important software features.
+                        </p>
+
+
+                        {% set test_output = ai_outputs
+                            | selectattr("output_type", "equalto", "Test Cases")
+                            | list
+                            | first
+                        %}
+
+
+                        {% if test_output %}
+
+                            <div class="workflow-result">
+                                {{ test_output.content }}
+                            </div>
+
+                        {% else %}
+
+                            <span class="workflow-status">
+                                Pending
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- 08 -->
+
+                <div class="workflow-item">
+
+                    <div class="workflow-step">
+                        08
+                    </div>
+
+                    <div class="workflow-content">
+
+                        <h3>
+                            Review & Refinement
+                        </h3>
+
+                        <p>
+                            Review generated outputs and identify
+                            improvements and necessary changes.
+                        </p>
+
+
+                        {% set review_output = ai_outputs
+                            | selectattr("output_type", "equalto", "Review & Refinement")
+                            | list
+                            | first
+                        %}
+
+
+                        {% if review_output %}
+
+                            <div class="workflow-result">
+                                {{ review_output.content }}
+                            </div>
+
+                        {% else %}
+
+                            <span class="workflow-status">
+                                Pending
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- 09 -->
+
+                <div class="workflow-item">
+
+                    <div class="workflow-step">
+                        09
+                    </div>
+
+                    <div class="workflow-content">
+
+                        <h3>
+                            Documentation
+                        </h3>
+
+                        <p>
+                            Generate complete software project
+                            documentation.
+                        </p>
+
+
+                        {% set documentation_output = ai_outputs
+                            | selectattr("output_type", "equalto", "Documentation")
+                            | list
+                            | first
+                        %}
+
+
+                        {% if documentation_output %}
+
+                            <div class="workflow-result">
+                                {{ documentation_output.content }}
+                            </div>
+
+                        {% else %}
+
+                            <span class="workflow-status">
+                                Pending
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             AUTONOMOUS DEVELOPMENT ACTION
+        ================================================== -->
+
+        <section class="agent-action">
+
+
+            <div class="agent-action-content">
+
+                <span>
+                    AI AGENT READY
+                </span>
+
+                <h2>
+                    Start Autonomous Development
+                </h2>
+
+                <p>
+                    Let ProjectPilot analyze your project and
+                    generate the development outputs step by step.
+                </p>
+
+            </div>
+
+
+            <form action="/start-ai/{{ project.id }}"
+                  method="POST">
+
+                <button type="submit"
+                        class="start-ai-btn"
+                        onclick="alert('Start AI button clicked');">
+                        
+                    Start AI Development →
+
+                </button>
+
+            </form>
+
+
+        </section>
+
+
+
+        <!-- =================================================
+             DOWNLOAD
+        ================================================== -->
+
+        <section class="download-section">
+
+
+            <div>
+
+                <span class="download-label">
+                    PROJECT EXPORT
+                </span>
+
+                <h2>
+                    Download Complete Project
+                </h2>
+
+                <p>
+                    Download all 9 AI-generated development
+                    stages as a single document.
+                </p>
+
+            </div>
+
+
+            <div class="download-buttons">
+
+                <a href="/download-project/{{ project.id }}/pdf"
+                   class="download-btn">
+
+                    📄 Download PDF
+
+                </a>
+
+
+                <a href="/download-project/{{ project.id }}/docx"
+                   class="download-btn">
+
+                    📝 Download DOCX
+
+                </a>
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =================================================
+             INDIVIDUAL AI TOOLS
+        ================================================== -->
+
+      <section class="individual-tools">
+
+    <div class="section-heading">
+
+        <div>
+            <span>AI DEVELOPMENT TOOLS</span>
+
+            <h2>Generate Individual Stages</h2>
+        </div>
+
+        <p>
+            Run a specific development stage separately.
+        </p>
+
+    </div>
+
+
+    <div class="tools-grid">
+
+
+        <!-- 01 Requirements -->
+
+        <div class="ai-module-card">
+
+            <div class="module-number">
+                01
+            </div>
+
+            <div class="module-content">
+
+                <h3>
+                    Requirement Generation
+                </h3>
+
+                <p>
+                    Generate functional and non-functional
+                    requirements based on the project goal.
+                </p>
+
+            </div>
+
+            <form action="/generate-requirements/{{ project.id }}"
+                  method="POST">
+
+                <button class="start-ai-btn"
+                        type="submit">
+
+                    Generate Requirements
+                    <span>→</span>
+
+                </button>
+
+            </form>
+
+        </div>
+
+
+
+        <!-- 02 Tasks -->
+
+        <div class="ai-module-card">
+
+            <div class="module-number">
+                02
+            </div>
+
+            <div class="module-content">
+
+                <h3>
+                    Task Decomposition
+                </h3>
+
+                <p>
+                    Break the project into clear and
+                    manageable development tasks.
+                </p>
+
+            </div>
+
+            <form action="/generate-tasks/{{ project.id }}"
+                  method="POST">
+
+                <button class="start-ai-btn"
+                        type="submit">
+
+                    Generate Tasks
+                    <span>→</span>
+
+                </button>
+
+            </form>
+
+        </div>
+
+
+
+        <!-- 03 Architecture -->
+
+        <div class="ai-module-card">
+
+            <div class="module-number">
+                03
+            </div>
+
+            <div class="module-content">
+
+                <h3>
+                    Architecture Design
+                </h3>
+
+                <p>
+                    Design frontend, backend, database
+                    and communication architecture.
+                </p>
+
+            </div>
+
+            <form action="/generate-architecture/{{ project.id }}"
+                  method="POST">
+
+                <button class="start-ai-btn"
+                        type="submit">
+
+                    Generate Architecture
+                    <span>→</span>
+
+                </button>
+
+            </form>
+
+        </div>
+
+
+
+        <!-- 04 Database -->
+
+        <div class="ai-module-card">
+
+            <div class="module-number">
+                04
+            </div>
+
+            <div class="module-content">
+
+                <h3>
+                    Database Design
+                </h3>
+
+                <p>
+                    Design database tables, fields,
+                    keys and relationships.
+                </p>
+
+            </div>
+
+            <form action="/generate-database/{{ project.id }}"
+                  method="POST">
+
+                <button class="start-ai-btn"
+                        type="submit">
+
+                    Generate Database Design
+                    <span>→</span>
+
+                </button>
+
+            </form>
+
+        </div>
+
+
+
+        <!-- 05 Code -->
+
+        <div class="ai-module-card">
+
+            <div class="module-number">
+                05
+            </div>
+
+            <div class="module-content">
+
+                <h3>
+                    Code Draft Generation
+                </h3>
+
+                <p>
+                    Generate frontend, backend and
+                    database connection code drafts.
+                </p>
+
+            </div>
+
+            <form action="/generate-code/{{ project.id }}"
+                  method="POST">
+
+                <button class="start-ai-btn"
+                        type="submit">
+
+                    Generate Code Draft
+                    <span>→</span>
+
+                </button>
+
+            </form>
+
+        </div>
+
+
+
+        <!-- 06 Testing -->
+
+        <div class="ai-module-card">
+
+            <div class="module-number">
+                06
+            </div>
+
+            <div class="module-content">
+
+                <h3>
+                    Test Case Generation
+                </h3>
+
+                <p>
+                    Generate test cases for important
+                    project features and functions.
+                </p>
+
+            </div>
+
+            <form action="/generate-test-cases/{{ project.id }}"
+                  method="POST">
+
+                <button class="start-ai-btn"
+                        type="submit">
+
+                    Generate Test Cases
+                    <span>→</span>
+
+                </button>
+
+            </form>
+
+        </div>
+
+
+
+        <!-- 07 Review -->
+
+        <div class="ai-module-card">
+
+            <div class="module-number">
+                07
+            </div>
+
+            <div class="module-content">
+
+                <h3>
+                    Review & Refinement
+                </h3>
+
+                <p>
+                    Review generated outputs and identify
+                    issues and improvements.
+                </p>
+
+            </div>
+
+            <form action="/review-project/{{ project.id }}"
+                  method="POST">
+
+                <button class="start-ai-btn"
+                        type="submit">
+
+                    Review & Refine
+                    <span>→</span>
+
+                </button>
+
+            </form>
+
+        </div>
+
+
+
+        <!-- 08 Documentation -->
+
+        <div class="ai-module-card">
+
+            <div class="module-number">
+                08
+            </div>
+
+            <div class="module-content">
+
+                <h3>
+                    Documentation & Final Report
+                </h3>
+
+                <p>
+                    Generate complete project documentation
+                    including testing and conclusion.
+                </p>
+
+            </div>
+
+            <form action="/generate-documentation/{{ project.id }}"
+                  method="POST">
+
+                <button class="start-ai-btn"
+                        type="submit">
+
+                    Generate Documentation
+                    <span>→</span>
+
+                </button>
+
+            </form>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+<!-- =====================================================
+     EXISTING MARKDOWN + READ MORE SCRIPT
+===================================================== -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+
+    function escapeHtml(text) {
+
+        const div = document.createElement("div");
+
+        div.textContent = text;
+
+        return div.innerHTML;
+
+    }
+
+
+
+    function formatInline(text) {
+
+        let safe = escapeHtml(text);
+
+
+        safe = safe.replace(
+            /\*\*(.*?)\*\*/g,
+            "<strong>$1</strong>"
+        );
+
+
+        safe = safe.replace(
+            /`([^`]+)`/g,
+            "<code>$1</code>"
+        );
+
+
+        return safe;
+
+    }
+
+
+
+    function formatMarkdown(text) {
+
+        if (!text) return "";
+
+
+        const lines =
+            text.replace(/\r/g, "").split("\n");
+
+
+        let html = "";
+
+        let inList = false;
+
+        let inTable = false;
+
+        let tableHeaderDone = false;
+
+
+
+        lines.forEach(function (line) {
+
+
+            const trimmed = line.trim();
+
+
+
+            if (trimmed === "") {
+
+                if (inList) {
+
+                    html += "</ul>";
+
+                    inList = false;
+
+                }
+
+                return;
+
+            }
+
+
+
+            if (/^---+$/.test(trimmed)) {
+
+                if (inList) {
+
+                    html += "</ul>";
+
+                    inList = false;
+
+                }
+
+                html += "<hr>";
+
+                return;
+
+            }
+
+
+
+            if (trimmed.startsWith("### ")) {
+
+                if (inList) {
+
+                    html += "</ul>";
+
+                    inList = false;
+
+                }
+
+                html += "<h3>" +
+                    escapeHtml(trimmed.substring(4)) +
+                    "</h3>";
+
+                return;
+
+            }
+
+
+
+            if (trimmed.startsWith("## ")) {
+
+                if (inList) {
+
+                    html += "</ul>";
+
+                    inList = false;
+
+                }
+
+                html += "<h2>" +
+                    escapeHtml(trimmed.substring(3)) +
+                    "</h2>";
+
+                return;
+
+            }
+
+
+
+            if (trimmed.startsWith("# ")) {
+
+                if (inList) {
+
+                    html += "</ul>";
+
+                    inList = false;
+
+                }
+
+                html += "<h2>" +
+                    escapeHtml(trimmed.substring(2)) +
+                    "</h2>";
+
+                return;
+
+            }
+
+
+
+            if (
+                trimmed.startsWith("|") &&
+                trimmed.endsWith("|")
+            ) {
+
+                const cells = trimmed
+                    .split("|")
+                    .slice(1, -1)
+                    .map(cell => cell.trim());
+
+
+                if (
+                    cells.every(
+                        cell => /^[-:]+$/.test(cell)
+                    )
+                ) {
+
+                    tableHeaderDone = true;
+
+                    return;
+
+                }
+
+
+                if (!inTable) {
+
+                    html += "<table>";
+
+                    inTable = true;
+
+                    tableHeaderDone = false;
+
+                }
+
+
+                if (!tableHeaderDone) {
+
+                    html += "<thead><tr>";
+
+
+                    cells.forEach(function (cell) {
+
+                        html += "<th>" +
+                            formatInline(cell) +
+                            "</th>";
+
+                    });
+
+
+                    html += "</tr></thead>";
+
+                    html += "<tbody>";
+
+                    tableHeaderDone = true;
+
+                } else {
+
+                    html += "<tr>";
+
+
+                    cells.forEach(function (cell) {
+
+                        html += "<td>" +
+                            formatInline(cell) +
+                            "</td>";
+
+                    });
+
+
+                    html += "</tr>";
+
+                }
+
+                return;
+
+            }
+
+
+
+            if (inTable) {
+
+                html += "</tbody></table>";
+
+                inTable = false;
+
+                tableHeaderDone = false;
+
+            }
+
+
+
+            if (/^[-*]\s+/.test(trimmed)) {
+
+                if (!inList) {
+
+                    html += "<ul>";
+
+                    inList = true;
+
+                }
+
+
+                const item =
+                    trimmed.replace(/^[-*]\s+/, "");
+
+
+                html += "<li>" +
+                    formatInline(item) +
+                    "</li>";
+
+                return;
+
+            }
+
+
+
+            if (/^\d+\.\s+/.test(trimmed)) {
+
+                if (inList) {
+
+                    html += "</ul>";
+
+                    inList = false;
+
+                }
+
+
+                const item =
+                    trimmed.replace(/^\d+\.\s+/, "");
+
+
+                html += "<p><strong>" +
+                    escapeHtml(item) +
+                    "</strong></p>";
+
+                return;
+
+            }
+
+
+
+            if (inList) {
+
+                html += "</ul>";
+
+                inList = false;
+
+            }
+
+
+            html += "<p>" +
+                formatInline(trimmed) +
+                "</p>";
+
+        });
+
+
+
+        if (inList) {
+
+            html += "</ul>";
+
+        }
+
+
+        if (inTable) {
+
+            html += "</tbody></table>";
+
+        }
+
+
+        return html;
+
+    }
+
+
+
+    const results =
+        document.querySelectorAll(".workflow-result");
+
+
+    results.forEach(function (result) {
+
+
+        const rawContent =
+            result.textContent.trim();
+
+
+        if (!rawContent) return;
+
+
+        result.innerHTML =
+            formatMarkdown(rawContent);
+
+
+        const card =
+            result.closest(".workflow-item");
+
+
+        if (!card) return;
+
+
+        if (
+            result.scrollHeight >
+            result.clientHeight + 10
+        ) {
+
+
+            const button =
+                document.createElement("button");
+
+
+            button.type = "button";
+
+
+            button.className =
+                "read-more-btn";
+
+
+            button.textContent =
+                "Read More →";
+
+
+            button.addEventListener(
+                "click",
+                function () {
+
+
+                    const expanded =
+                        result.classList.toggle(
+                            "expanded"
+                        );
+
+
+                    card.classList.toggle(
+                        "expanded",
+                        expanded
+                    );
+
+
+                    button.textContent =
+                        expanded
+                            ? "Read Less ↑"
+                            : "Read More →";
+
+                }
+            );
+
+
+            result.parentNode.insertBefore(
+                button,
+                result.nextSibling
+            );
+
+        }
+
+    });
+
+});
+
+</script>
+
+
+</body>
+
+</html>

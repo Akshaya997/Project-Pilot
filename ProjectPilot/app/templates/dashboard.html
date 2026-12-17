@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ProjectPilot Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside class="app-sidebar">
+
+        <div class="sidebar-logo">
+
+            <div class="sidebar-logo-icon">
+                🤖
+            </div>
+
+            <div>
+                <div class="sidebar-logo-name">
+                    ProjectPilot
+                </div>
+
+                <div class="sidebar-logo-subtitle">
+                    AI Development Agent
+                </div>
+            </div>
+
+        </div>
+
+
+        <nav class="sidebar-nav">
+
+            <div class="sidebar-section-title">
+                MAIN
+            </div>
+
+            <a href="/dashboard"
+               class="sidebar-link active">
+
+                <span class="sidebar-icon">
+                    🏠
+                </span>
+
+                <span>
+                    Dashboard
+                </span>
+
+            </a>
+
+
+            <a href="/my_projects"
+               class="sidebar-link">
+
+                <span class="sidebar-icon">
+                    📁
+                </span>
+
+                <span>
+                    My Projects
+                </span>
+
+            </a>
+
+
+            <a href="/"
+               class="sidebar-link">
+
+                <span class="sidebar-icon">
+                    ➕
+                </span>
+
+                <span>
+                    New Project
+                </span>
+
+            </a>
+
+
+            <div class="sidebar-section-title">
+                AI DEVELOPMENT
+            </div>
+
+
+            <a href="{% if projects %}/project/{{ projects[0].id }}{% else %}/{% endif %}"
+               class="sidebar-link">
+
+                <span class="sidebar-icon">
+                    🤖
+                </span>
+
+                <span>
+                    AI Workspace
+                </span>
+
+            </a>
+
+
+            <a href="/ai-outputs"
+               class="sidebar-link">
+
+                <span class="sidebar-icon">
+                    📄
+                </span>
+
+                <span>
+                    AI Outputs
+                </span>
+
+            </a>
+
+
+            <div class="sidebar-section-title">
+                SYSTEM
+            </div>
+
+
+            <a href="/settings"
+               class="sidebar-link">
+
+                <span class="sidebar-icon">
+                    ⚙️
+                </span>
+
+                <span>
+                    Settings
+                </span>
+
+            </a>
+
+
+            <a href="/logout"
+               class="sidebar-link">
+
+                <span class="sidebar-icon">
+                    🚪
+                </span>
+
+                <span>
+                    Logout
+                </span>
+
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-footer">
+
+            <div class="sidebar-status-dot"></div>
+
+            <div>
+
+                <div class="sidebar-status-title">
+                    AI Agent Ready
+                </div>
+
+                <div class="sidebar-status-text">
+                    ProjectPilot is ready
+                </div>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+    ====================================================== -->
+
+    <main class="app-main">
+
+
+        <!-- TOP BAR -->
+
+        <header class="app-topbar">
+
+            <div>
+
+                <span class="topbar-label">
+                    PROJECTPILOT
+                </span>
+
+                <span class="topbar-page-name">
+                    Dashboard
+                </span>
+
+            </div>
+
+
+            <div class="topbar-right">
+
+                <span class="topbar-ai-status">
+                    ● AI Agent
+                </span>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- =====================================================
+             DASHBOARD
+        ====================================================== -->
+
+        <section class="dashboard-section">
+
+            <div class="dashboard-container">
+
+
+                <!-- =================================================
+                     WELCOME HEADER
+                ================================================== -->
+
+                <div class="professional-dashboard-header">
+
+                    <div>
+
+                        <span class="dashboard-badge">
+                            AI DEVELOPMENT CONTROL CENTER
+                        </span>
+
+                        
+                        <h1>
+    Welcome, {{ session["user_name"] }} 👋
+</h1>
+
+                        <p class="dashboard-subtitle">
+                            Monitor your software development projects,
+                            AI-generated outputs and development progress
+                            from one place.
+                        </p>
+
+                    </div>
+
+
+                    <a href="/"
+                       class="dashboard-create-btn">
+
+                        + New Project
+
+                    </a>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     STATISTICS
+                ================================================== -->
+
+                <div class="dashboard-stats-grid">
+
+
+                    <!-- Total Projects -->
+
+                    <div class="dashboard-stat-card">
+
+                        <div class="dashboard-stat-icon">
+                            📁
+                        </div>
+
+                        <div>
+
+                            <span class="dashboard-stat-label">
+                                TOTAL PROJECTS
+                            </span>
+
+                            <h2>
+                                {{ projects|length }}
+                            </h2>
+
+                            <p>
+                                Projects created
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- In Progress -->
+
+                    <div class="dashboard-stat-card">
+
+                        <div class="dashboard-stat-icon">
+                            ⚙️
+                        </div>
+
+                        <div>
+
+                            <span class="dashboard-stat-label">
+                                IN PROGRESS
+                            </span>
+
+                            <h2>
+                                {{ projects|selectattr('status', 'equalto', 'In Progress')|list|length }}
+                            </h2>
+
+                            <p>
+                                Active development
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- Completed -->
+
+                    <div class="dashboard-stat-card">
+
+                        <div class="dashboard-stat-icon">
+                            ✓
+                        </div>
+
+                        <div>
+
+                            <span class="dashboard-stat-label">
+                                COMPLETED
+                            </span>
+
+                            <h2>
+                                {{ projects|selectattr('status', 'equalto', 'Completed')|list|length }}
+                            </h2>
+
+                            <p>
+                                Finished projects
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- AI Outputs -->
+
+                    <div class="dashboard-stat-card">
+
+                        <div class="dashboard-stat-icon">
+                            🤖
+                        </div>
+
+                        <div>
+
+                            <span class="dashboard-stat-label">
+                                AI DEVELOPMENT
+                            </span>
+
+                            <h2>
+                                9
+                            </h2>
+
+                            <p>
+                                AI development modules
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     MAIN DASHBOARD GRID
+                ================================================== -->
+
+                <div class="dashboard-main-grid">
+
+
+                    <!-- =================================================
+                         ACTIVE / LATEST PROJECT
+                    ================================================== -->
+
+                    <div class="dashboard-panel active-project-panel">
+
+                        <div class="dashboard-panel-header">
+
+                            <div>
+
+                                <span class="dashboard-panel-label">
+                                    ACTIVE PROJECT
+                                </span>
+
+                                <h2>
+                                    {% if projects %}
+                                        {{ projects[0].project_title }}
+                                    {% else %}
+                                        No Active Project
+                                    {% endif %}
+                                </h2>
+
+                            </div>
+
+                            <span class="dashboard-live-badge">
+                                ● LIVE
+                            </span>
+
+                        </div>
+
+
+                        {% if projects %}
+
+                            <p class="active-project-goal">
+                                {{ projects[0].project_goal }}
+                            </p>
+
+
+                            <div class="active-project-status">
+
+                                <span class="status-badge">
+                                    {{ projects[0].status }}
+                                </span>
+
+                            </div>
+
+
+                            <div class="dashboard-progress-area">
+
+                                <div class="dashboard-progress-header">
+
+                                    <span>
+                                        Development Progress
+                                    </span>
+
+                                    <strong>
+                                        Project workflow
+                                    </strong>
+
+                                </div>
+
+                                <div class="dashboard-progress-bar">
+
+                                    <div class="dashboard-progress-fill"
+     data-progress="{{ projects[0].progress if projects else 0 }}">
+</div>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                            <a href="/project/{{ projects[0].id }}"
+                               class="dashboard-workspace-btn">
+
+                                Open AI Workspace →
+
+                            </a>
+
+                        {% else %}
+
+                            <p class="active-project-empty">
+                                Create your first software project
+                                to start using the AI development agent.
+                            </p>
+
+
+                            <a href="/"
+                               class="dashboard-workspace-btn">
+
+                                Create New Project →
+
+                            </a>
+
+                        {% endif %}
+
+                    </div>
+
+
+
+                    <!-- =================================================
+                         AI AGENT ACTIVITY
+                    ================================================== -->
+
+                    <div class="dashboard-panel">
+
+                        <div class="dashboard-panel-header">
+
+                            <div>
+
+                                <span class="dashboard-panel-label">
+                                    AI AGENT
+                                </span>
+
+                                <h2>
+                                    Development Activity
+                                </h2>
+
+                            </div>
+
+                            <div class="ai-agent-circle">
+                                🤖
+                            </div>
+
+                        </div>
+
+
+                        <div class="agent-activity-list">
+
+
+                            <div class="agent-activity-item">
+
+                                <span class="activity-icon completed">
+                                    ✓
+                                </span>
+
+                                <div>
+
+                                    <strong>
+                                        Project Analysis
+                                    </strong>
+
+                                    <p>
+                                        AI analyzes the software project goal
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="agent-activity-item">
+
+                                <span class="activity-icon completed">
+                                    ✓
+                                </span>
+
+                                <div>
+
+                                    <strong>
+                                        Requirements Generation
+                                    </strong>
+
+                                    <p>
+                                        Functional and non-functional requirements
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="agent-activity-item">
+
+                                <span class="activity-icon active">
+                                    ●
+                                </span>
+
+                                <div>
+
+                                    <strong>
+                                        AI Development Pipeline
+                                    </strong>
+
+                                    <p>
+                                        Architecture → Code → Testing → Review
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="agent-activity-item">
+
+                                <span class="activity-icon pending">
+                                    ○
+                                </span>
+
+                                <div>
+
+                                    <strong>
+                                        Documentation
+                                    </strong>
+
+                                    <p>
+                                        Final project documentation
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     RECENT PROJECTS
+                ================================================== -->
+
+                <div class="dashboard-panel recent-projects-panel">
+
+                    <div class="dashboard-panel-header">
+
+                        <div>
+
+                            <span class="dashboard-panel-label">
+                                PROJECT ACTIVITY
+                            </span>
+
+                            <h2>
+                                Recent Projects
+                            </h2>
+
+                        </div>
+
+
+                        <a href="/my-projects"
+                           class="view-all-projects">
+
+                            View All →
+
+                        </a>
+
+                    </div>
+
+
+                    {% if projects %}
+
+                        <div class="recent-project-list">
+
+                            {% for project in projects[:3] %}
+
+                                <div class="recent-project-item">
+
+
+                                    <div class="recent-project-icon">
+                                        🤖
+                                    </div>
+
+
+                                    <div class="recent-project-details">
+
+                                        <h3>
+                                            {{ project.project_title }}
+                                        </h3>
+
+                                        <p>
+                                            {{ project.project_goal }}
+                                        </p>
+
+                                    </div>
+
+
+                                    <div class="recent-project-meta">
+
+                                        <span class="status-badge">
+                                            {{ project.status }}
+                                        </span>
+
+                                        <a href="/project/{{ project.id }}">
+                                            Open →
+                                        </a>
+
+                                    </div>
+
+                                </div>
+
+                            {% endfor %}
+
+                        </div>
+
+                    {% else %}
+
+                        <div class="dashboard-empty-state">
+
+                            <div>
+                                🚀
+                            </div>
+
+                            <h3>
+                                No Projects Yet
+                            </h3>
+
+                            <p>
+                                Create your first project to begin
+                                AI-powered software development.
+                            </p>
+
+                            <a href="/"
+                               class="dashboard-create-btn">
+
+                                + Create Project
+
+                            </a>
+
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+
+
+                <!-- =================================================
+                     DEVELOPMENT PIPELINE
+                ================================================== -->
+
+                <div class="dashboard-panel pipeline-panel">
+
+                    <div class="dashboard-panel-header">
+
+                        <div>
+
+                            <span class="dashboard-panel-label">
+                                AUTONOMOUS DEVELOPMENT
+                            </span>
+
+                            <h2>
+                                ProjectPilot AI Pipeline
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="pipeline-grid">
+
+
+                        <div class="pipeline-step">
+                            <span>01</span>
+                            <strong>Analysis</strong>
+                            <small>Understand project goal</small>
+                        </div>
+
+
+                        <div class="pipeline-arrow">
+                            →
+                        </div>
+
+
+                        <div class="pipeline-step">
+                            <span>02</span>
+                            <strong>Requirements</strong>
+                            <small>Generate requirements</small>
+                        </div>
+
+
+                        <div class="pipeline-arrow">
+                            →
+                        </div>
+
+
+                        <div class="pipeline-step">
+                            <span>03</span>
+                            <strong>Architecture</strong>
+                            <small>Design system structure</small>
+                        </div>
+
+
+                        <div class="pipeline-arrow">
+                            →
+                        </div>
+
+
+                        <div class="pipeline-step">
+                            <span>04</span>
+                            <strong>Code</strong>
+                            <small>Generate code drafts</small>
+                        </div>
+
+
+                        <div class="pipeline-arrow">
+                            →
+                        </div>
+
+
+                        <div class="pipeline-step">
+                            <span>05</span>
+                            <strong>Testing</strong>
+                            <small>Generate test cases</small>
+                        </div>
+
+
+                        <div class="pipeline-arrow">
+                            →
+                        </div>
+
+
+                        <div class="pipeline-step">
+                            <span>06</span>
+                            <strong>Review</strong>
+                            <small>Review and refine</small>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     QUICK ACTIONS
+                ================================================== -->
+
+                <div class="dashboard-panel quick-actions-panel">
+
+                    <div class="dashboard-panel-header">
+
+                        <div>
+
+                            <span class="dashboard-panel-label">
+                                QUICK ACTIONS
+                            </span>
+
+                            <h2>
+                                Start Development
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="quick-actions-grid">
+
+
+                        <a href="/"
+                           class="quick-action-card">
+
+                            <span>
+                                ➕
+                            </span>
+
+                            <div>
+
+                                <strong>
+                                    New Project
+                                </strong>
+
+                                <p>
+                                    Start a new software project
+                                </p>
+
+                            </div>
+
+                        </a>
+
+
+                        <a href="/my-projects"
+                           class="quick-action-card">
+
+                            <span>
+                                📁
+                            </span>
+
+                            <div>
+
+                                <strong>
+                                    My Projects
+                                </strong>
+
+                                <p>
+                                    View all your projects
+                                </p>
+
+                            </div>
+
+                        </a>
+
+
+                        {% if projects %}
+
+                            <a href="/project/{{ projects[0].id }}"
+                               class="quick-action-card">
+
+                                <span>
+                                    🤖
+                                </span>
+
+                                <div>
+
+                                    <strong>
+                                        AI Workspace
+                                    </strong>
+
+                                    <p>
+                                        Continue AI development
+                                    </p>
+
+                                </div>
+
+                            </a>
+
+                        {% endif %}
+
+
+                        <a href="/dashboard"
+                           class="quick-action-card">
+
+                            <span>
+                                📊
+                            </span>
+
+                            <div>
+
+                                <strong>
+                                    Dashboard
+                                </strong>
+
+                                <p>
+                                    Monitor project activity
+                                </p>
+
+                            </div>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+</div>
+<script>
+    const progressBar = document.querySelector(".dashboard-progress-fill");
+
+    if (progressBar) {
+        const progress = progressBar.getAttribute("data-progress");
+        progressBar.style.width = progress + "%";
+    }
+</script>
+
+</body>
+
+</html>

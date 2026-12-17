@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="ProjectPilot is an AI-Based Autonomous Software Development Agent that helps analyze, design, develop, test and refine software projects.">
+
+    <title>ProjectPilot | AI Software Development Agent</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+
+<body class="home-page">
+
+<!-- =====================================================
+     NAVIGATION
+===================================================== -->
+
+<nav class="navbar">
+
+    <div class="logo">
+        Project<span>Pilot</span>
+    </div>
+
+
+    <div class="nav-links">
+
+        <a href="#home">
+            Home
+        </a>
+
+        <a href="#features">
+            Features
+        </a>
+
+        <a href="#about">
+            About
+        </a>
+
+    </div>
+
+
+    <a href="/login" class="login-btn">
+        Login
+    </a>
+
+</nav>
+
+
+
+<!-- =====================================================
+     HERO SECTION
+===================================================== -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <span class="badge">
+            ✦ AI-POWERED SOFTWARE DEVELOPMENT AGENT
+        </span>
+
+
+        <h1>
+
+            Build Software Projects
+
+            <span>
+                Smarter with AI
+            </span>
+
+        </h1>
+
+
+        <p class="hero-description">
+
+            ProjectPilot transforms your software idea into a
+            structured development plan using Artificial Intelligence.
+            From requirements and architecture to code, testing,
+            review and documentation — everything is organized
+            in one intelligent workflow.
+
+        </p>
+
+
+        <div class="hero-buttons">
+
+            <button
+                class="primary-btn"
+                id="startProjectBtn"
+                onclick="document.getElementById('projectSection').style.display='block'; document.getElementById('projectSection').scrollIntoView({behavior:'smooth'});">
+
+                Start New Project
+                <span>→</span>
+
+            </button>
+
+
+            <a
+                href="#how-it-works"
+                class="secondary-btn">
+
+                Learn More
+                <span>↓</span>
+
+            </a>
+
+        </div>
+
+
+        <div class="hero-trust">
+
+            <span>✓ AI Project Analysis</span>
+
+            <span>✓ Automated Development Workflow</span>
+
+            <span>✓ Smart Code & Testing</span>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =================================================
+         HERO AI VISUAL
+    ================================================== -->
+
+    <div class="hero-visual">
+
+        <div class="ai-dashboard-card">
+
+            <div class="ai-dashboard-header">
+
+                <div>
+                    <span class="mini-label">
+                        PROJECTPILOT AI
+                    </span>
+
+                    <h3>
+                        Development Workflow
+                    </h3>
+                </div>
+
+                <div class="ai-status">
+                    ● AI Ready
+                </div>
+
+            </div>
+
+
+            <div class="ai-flow">
+
+                <div class="ai-flow-item active">
+
+                    <div class="flow-icon">
+                        💡
+                    </div>
+
+                    <div>
+                        <strong>Project Idea</strong>
+                        <small>Understanding your goal</small>
+                    </div>
+
+                    <span>✓</span>
+
+                </div>
+
+
+                <div class="flow-line"></div>
+
+
+                <div class="ai-flow-item active">
+
+                    <div class="flow-icon">
+                        🧠
+                    </div>
+
+                    <div>
+                        <strong>AI Analysis</strong>
+                        <small>Analyzing requirements</small>
+                    </div>
+
+                    <span>✓</span>
+
+                </div>
+
+
+                <div class="flow-line"></div>
+
+
+                <div class="ai-flow-item">
+
+                    <div class="flow-icon">
+                        🏗️
+                    </div>
+
+                    <div>
+                        <strong>Architecture</strong>
+                        <small>Designing the system</small>
+                    </div>
+
+                    <span>03</span>
+
+                </div>
+
+
+                <div class="flow-line"></div>
+
+
+                <div class="ai-flow-item">
+
+                    <div class="flow-icon">
+                        💻
+                    </div>
+
+                    <div>
+                        <strong>Code Generation</strong>
+                        <small>Preparing code drafts</small>
+                    </div>
+
+                    <span>04</span>
+
+                </div>
+
+            </div>
+
+
+            <div class="ai-progress">
+
+                <div class="progress-info">
+
+                    <span>
+                        AI Development Progress
+                    </span>
+
+                    <strong>
+                        45%
+                    </strong>
+
+                </div>
+
+                <div class="progress-track">
+                    <div class="progress-value"></div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     PROJECT CREATION SECTION
+===================================================== -->
+
+<section
+    class="project-section"
+    id="projectSection">
+
+    <div class="project-form">
+
+        <span class="section-label">
+            START YOUR PROJECT
+        </span>
+
+        <h2>
+            Tell ProjectPilot About Your Idea
+        </h2>
+
+        <p>
+            Enter your software project goal. ProjectPilot will
+            analyze it and begin creating a structured development plan.
+        </p>
+
+
+        <form
+            action="/create-project"
+            method="POST">
+
+
+            <label for="projectTitle">
+                Project Title
+            </label>
+
+            <input
+                type="text"
+                id="projectTitle"
+                name="projectTitle"
+                placeholder="Example: Student Project Management System"
+                required
+            >
+
+
+            <label for="projectGoal">
+                Project Goal
+            </label>
+
+            <textarea
+                id="projectGoal"
+                name="projectGoal"
+                rows="6"
+                placeholder="Describe what your software project should do..."
+                required
+            ></textarea>
+
+
+            <button
+                type="submit"
+                class="primary-btn project-submit">
+
+                Analyze My Project →
+
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     HOW PROJECTPILOT WORKS
+===================================================== -->
+
+<section
+    class="how-it-works"
+    id="how-it-works">
+
+    <div class="section-intro">
+
+        <span class="section-label">
+            HOW IT WORKS
+        </span>
+
+        <h2>
+            From Idea to Software,
+            <span>Step by Step</span>
+        </h2>
+
+        <p>
+            ProjectPilot acts as an AI development assistant that
+            organizes the major stages of software development
+            into a connected workflow.
+        </p>
+
+    </div>
+
+
+    <div class="workflow-timeline">
+
+
+        <div class="timeline-item">
+
+            <div class="timeline-number">
+                01
+            </div>
+
+            <div class="timeline-content">
+
+                <div class="task-visual project-analysis-visual">
+    <div class="visual-circle">
+        <span>🧠</span>
+    </div>
+    <div class="visual-scan"></div>
+</div>
+
+                <h3>
+                    Project Analysis
+                </h3>
+
+                <p>
+                    Understand the project goal and identify
+                    the major software development needs.
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="timeline-item">
+
+            <div class="timeline-number">
+                02
+            </div>
+
+            <div class="timeline-content">
+
+                <div class="task-visual visual-requirements">
+                    📋
+                </div>
+
+                <h3>
+                    Requirement Generation
+                </h3>
+
+                <p>
+                    Generate functional and non-functional
+                    requirements based on the project goal.
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="timeline-item">
+
+            <div class="timeline-number">
+                03
+            </div>
+
+            <div class="timeline-content">
+
+                <div class="task-visual visual-tasks">
+                    🔀
+                </div>
+
+                <h3>
+                    Task Decomposition
+                </h3>
+
+                <p>
+                    Divide the complete software project into
+                    smaller and manageable development tasks.
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="timeline-item">
+
+            <div class="timeline-number">
+                04
+            </div>
+
+            <div class="timeline-content">
+
+                <div class="task-visual visual-architecture">
+                    🏗️
+                </div>
+
+                <h3>
+                    Architecture Design
+                </h3>
+
+                <p>
+                    Suggest a suitable software architecture
+                    based on the project requirements.
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="timeline-item">
+
+            <div class="timeline-number">
+                05
+            </div>
+
+            <div class="timeline-content">
+
+                <div class="task-visual visual-database">
+                    🗄️
+                </div>
+
+                <h3>
+                    Database Design
+                </h3>
+
+                <p>
+                    Identify data entities, relationships and
+                    database structure required for the project.
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="timeline-item">
+
+            <div class="timeline-number">
+                06
+            </div>
+
+            <div class="timeline-content">
+
+                <div class="task-visual visual-code">
+                    💻
+                </div>
+
+                <h3>
+                    Code Draft Generation
+                </h3>
+
+                <p>
+                    Generate initial code drafts based on
+                    the selected requirements and design.
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="timeline-item">
+
+            <div class="timeline-number">
+                07
+            </div>
+
+            <div class="timeline-content">
+
+                <div class="task-visual visual-testing">
+                    🧪
+                </div>
+
+                <h3>
+                    Test Case Generation
+                </h3>
+
+                <p>
+                    Create test cases to verify whether the
+                    generated software meets its requirements.
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="timeline-item">
+
+            <div class="timeline-number">
+                08
+            </div>
+
+            <div class="timeline-content">
+
+                <div class="task-visual visual-review">
+                    🔍
+                </div>
+
+                <h3>
+                    Review & Refinement
+                </h3>
+
+                <p>
+                    Review requirements, architecture and code
+                    and suggest improvements.
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="timeline-item">
+
+            <div class="timeline-number">
+                09
+            </div>
+
+            <div class="timeline-content">
+
+                <div class="task-visual visual-docs">
+                    📄
+                </div>
+
+                <h3>
+                    Documentation
+                </h3>
+
+                <p>
+                    Organize the generated development information
+                    into useful project documentation.
+                </p>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     FEATURES
+===================================================== -->
+
+<section
+    class="features"
+    id="features">
+
+    <div class="section-intro">
+
+        <span class="section-label">
+            CORE CAPABILITIES
+        </span>
+
+        <h2>
+            Everything You Need to
+            <span>Plan & Build Software</span>
+        </h2>
+
+        <p>
+            ProjectPilot brings important software development
+            activities together through one AI-powered workflow.
+        </p>
+
+    </div>
+
+
+    <div class="feature-grid">
+
+
+        <div class="feature-card">
+
+            <div class="feature-icon">
+                🧠
+            </div>
+
+            <h3>
+                Intelligent Analysis
+            </h3>
+
+            <p>
+                Analyze any software project goal and identify
+                the major development requirements.
+            </p>
+
+        </div>
+
+
+        <div class="feature-card">
+
+            <div class="feature-icon">
+                📋
+            </div>
+
+            <h3>
+                Smart Requirements
+            </h3>
+
+            <p>
+                Generate structured functional and
+                non-functional requirements.
+            </p>
+
+        </div>
+
+
+        <div class="feature-card">
+
+            <div class="feature-icon">
+                🏗️
+            </div>
+
+            <h3>
+                Architecture & Database
+            </h3>
+
+            <p>
+                Create suitable architecture and database
+                design suggestions for the project.
+            </p>
+
+        </div>
+
+
+        <div class="feature-card">
+
+            <div class="feature-icon">
+                💻
+            </div>
+
+            <h3>
+                AI Code Drafts
+            </h3>
+
+            <p>
+                Generate initial code drafts based on the
+                project requirements.
+            </p>
+
+        </div>
+
+
+        <div class="feature-card">
+
+            <div class="feature-icon">
+                🧪
+            </div>
+
+            <h3>
+                Automated Testing
+            </h3>
+
+            <p>
+                Generate test cases for checking the
+                expected software behaviour.
+            </p>
+
+        </div>
+
+
+        <div class="feature-card">
+
+            <div class="feature-icon">
+                🔍
+            </div>
+
+            <h3>
+                Review & Refinement
+            </h3>
+
+            <p>
+                Review generated outputs and identify
+                areas that can be improved.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     ABOUT
+===================================================== -->
+
+<section
+    class="about-section"
+    id="about">
+
+    <div class="about-visual">
+
+        <div class="about-ai-card">
+
+            <div class="about-ai-icon">
+                🤖
+            </div>
+
+            <h3>
+                ProjectPilot AI
+            </h3>
+
+            <p>
+                Autonomous Software Development Assistant
+            </p>
+
+
+            <div class="about-stat">
+
+                <span>
+                    Development Stages
+                </span>
+
+                <strong>
+                    09
+                </strong>
+
+            </div>
+
+
+            <div class="about-stat">
+
+                <span>
+                    AI-Powered Workflow
+                </span>
+
+                <strong>
+                    ✓
+                </strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <div class="about-content">
+
+        <span class="section-label">
+            ABOUT PROJECTPILOT
+        </span>
+
+        <h2>
+            An AI Assistant for
+            <span>Software Development</span>
+        </h2>
+
+        <p>
+            ProjectPilot is an AI-Based Autonomous Software Development
+            Agent designed to assist users throughout the software
+            development process.
+        </p>
+
+        <p>
+            Instead of starting every development activity from scratch,
+            users can provide their project goal and ProjectPilot can
+            help analyze the idea, generate requirements, divide tasks,
+            suggest architecture and database design, create code drafts,
+            generate test cases, review the outputs and organize
+            documentation.
+        </p>
+
+
+        <div class="about-points">
+
+            <div>
+                ✓
+                <span>
+                    AI-assisted project planning
+                </span>
+            </div>
+
+            <div>
+                ✓
+                <span>
+                    Structured development workflow
+                </span>
+            </div>
+
+            <div>
+                ✓
+                <span>
+                    Automated software development support
+                </span>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     FINAL CTA
+===================================================== -->
+
+<section class="final-cta">
+
+    <span class="section-label">
+        START BUILDING
+    </span>
+
+    <h2>
+        Have a Software Idea?
+    </h2>
+
+    <p>
+        Let ProjectPilot help you transform your idea
+        into a structured development plan.
+    </p>
+
+
+    <button
+        class="primary-btn"
+        onclick="document.getElementById('projectSection').style.display='block'; document.getElementById('projectSection').scrollIntoView({behavior:'smooth'});">
+
+        Start Your Project →
+
+    </button>
+
+</section>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer>
+
+    <div class="footer-brand">
+        Project<span>Pilot</span>
+    </div>
+
+    <p>
+        AI-Based Autonomous Software Development Agent
+    </p>
+
+    <div class="footer-line"></div>
+
+    <small>
+        © 2026 ProjectPilot. All rights reserved.
+    </small>
+
+</footer>
+
+
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+
+</html>

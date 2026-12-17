@@ -1,0 +1,6 @@
+Flask
+Flask-CORS
+python-dotenv
+requests
+mysql-connector-python
+openai

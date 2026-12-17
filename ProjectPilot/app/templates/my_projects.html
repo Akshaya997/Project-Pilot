@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Projects | ProjectPilot</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="app-sidebar">
+
+        <div class="sidebar-logo">
+
+            <div class="sidebar-logo-icon">
+                🤖
+            </div>
+
+            <div>
+                <div class="sidebar-logo-name">
+                    ProjectPilot
+                </div>
+
+                <div class="sidebar-logo-subtitle">
+                    AI Development Agent
+                </div>
+            </div>
+
+        </div>
+
+
+        <nav class="sidebar-nav">
+
+            <div class="sidebar-section-title">
+                MAIN
+            </div>
+
+            <a href="/dashboard" class="sidebar-link">
+                <span class="sidebar-icon">🏠</span>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="/my-projects" class="sidebar-link active">
+                <span class="sidebar-icon">📁</span>
+                <span>My Projects</span>
+            </a>
+
+            <a href="/" class="sidebar-link">
+                <span class="sidebar-icon">➕</span>
+                <span>New Project</span>
+            </a>
+
+
+            <div class="sidebar-section-title">
+                AI DEVELOPMENT
+            </div>
+
+            <a href="/dashboard" class="sidebar-link">
+                <span class="sidebar-icon">🤖</span>
+                <span>AI Workspace</span>
+            </a>
+
+            <a href="/dashboard" class="sidebar-link">
+                <span class="sidebar-icon">📄</span>
+                <span>AI Outputs</span>
+            </a>
+
+
+            <div class="sidebar-section-title">
+                SYSTEM
+            </div>
+
+            <a href="/" class="sidebar-link">
+                <span class="sidebar-icon">⚙️</span>
+                <span>Settings</span>
+            </a>
+
+            <a href="/" class="sidebar-link">
+                <span class="sidebar-icon">🚪</span>
+                <span>Logout</span>
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-footer">
+
+            <div class="sidebar-status-dot"></div>
+
+            <div>
+
+                <div class="sidebar-status-title">
+                    AI Agent Ready
+                </div>
+
+                <div class="sidebar-status-text">
+                    ProjectPilot is ready
+                </div>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="app-main">
+
+        <header class="app-topbar">
+
+            <div>
+
+                <span class="topbar-label">
+                    PROJECTPILOT
+                </span>
+
+                <span class="topbar-page-name">
+                    My Projects
+                </span>
+
+            </div>
+
+
+            <div class="topbar-right">
+
+                <span class="topbar-ai-status">
+                    ● AI Agent
+                </span>
+
+            </div>
+
+        </header>
+
+
+        <section class="dashboard-section">
+
+            <div class="dashboard-container">
+
+
+                <!-- PAGE HEADER -->
+
+                <div class="dashboard-top">
+
+                    <div>
+
+                        <span class="dashboard-badge">
+                            PROJECT MANAGEMENT
+                        </span>
+
+                        <h1>
+                            My Projects
+                        </h1>
+
+                        <p class="dashboard-subtitle">
+                            View and manage all your software development projects.
+                        </p>
+
+                    </div>
+
+
+                    <a href="/" class="dashboard-create-btn">
+                        + New Project
+                    </a>
+
+                </div>
+
+
+                <!-- PROJECT LIST -->
+
+                {% if projects %}
+
+                    <div class="project-list">
+
+                        {% for project in projects %}
+
+                            <div class="project-card">
+
+                                <div class="project-icon">
+                                    🤖
+                                </div>
+
+
+                                <h2>
+                                    {{ project.project_title }}
+                                </h2>
+
+
+                                <p class="project-goal">
+                                    {{ project.project_goal }}
+                                </p>
+
+
+                                <div class="project-info">
+
+                                    <span class="status-badge">
+                                        {{ project.status }}
+                                    </span>
+
+                                    <span class="project-date">
+                                        Created:
+                                        {{ project.created_at }}
+                                    </span>
+
+                                </div>
+
+
+                                <a href="/project/{{ project.id }}"
+                                   class="dashboard-create-btn project-open-btn">
+
+                                    Open Project
+
+                                </a>
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+
+                {% else %}
+
+
+                    <!-- NO PROJECTS -->
+
+                    <div class="empty-project">
+
+                        <div class="project-icon"
+                             style="margin: 0 auto 20px;">
+
+                            🚀
+
+                        </div>
+
+                        <h2>
+                            No Projects Yet
+                        </h2>
+
+                        <p>
+                            Start your first project and let ProjectPilot
+                            help you plan, design and develop it.
+                        </p>
+
+                        <a href="/" class="dashboard-create-btn">
+                            Create Your First Project
+                        </a>
+
+                    </div>
+
+
+                {% endif %}
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

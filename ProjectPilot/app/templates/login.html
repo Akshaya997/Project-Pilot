@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login - ProjectPilot</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="login-page">
+
+    <div class="login-container">
+
+        <!-- LEFT SIDE - AI BRANDING -->
+        <div class="login-visual">
+
+            <div class="login-brand">
+                <div class="brand-icon">✦</div>
+
+                <div>
+                    <h1>Project<span>Pilot</span></h1>
+                    <p>AI-Powered Development Assistant</p>
+                </div>
+            </div>
+
+            <div class="login-visual-content">
+
+                <h2>
+                    Turn Your Ideas<br>
+                    Into <span>Real Projects</span>
+                </h2>
+
+                <p>
+                    Plan, design, develop and test your software projects
+                    with the power of Artificial Intelligence.
+                </p>
+
+                <div class="ai-illustration">
+
+                    <div class="ai-circle">
+                        🤖
+                    </div>
+
+                    <div class="ai-card ai-card-code">
+                        &lt;/&gt;
+                    </div>
+
+                    <div class="ai-card ai-card-db">
+                        ◉
+                    </div>
+
+                    <div class="ai-card ai-card-design">
+                        ◆
+                    </div>
+
+                    <div class="ai-glow"></div>
+
+                </div>
+
+            </div>
+
+            <div class="login-visual-footer">
+                <span>AI Analysis</span>
+                <span>•</span>
+                <span>Smart Development</span>
+                <span>•</span>
+                <span>Automated Testing</span>
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT SIDE - LOGIN FORM -->
+        <div class="login-form-section">
+
+            <div class="login-form-container">
+
+                <div class="login-heading">
+
+                    <h2>Welcome Back 👋</h2>
+
+                    <p>
+                        Login to your ProjectPilot account to continue
+                        your development journey.
+                    </p>
+
+                </div>
+
+
+                <!-- Error Message -->
+                {% if error %}
+                <div class="login-error">
+                    {{ error }}
+                </div>
+                {% endif %}
+
+
+                <form action="/login" method="POST" class="login-form">
+
+                    <!-- EMAIL -->
+                    <div class="form-group">
+
+                        <label for="email">
+                            Email Address
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <span class="input-icon">✉</span>
+
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                placeholder="Enter your email address"
+                                value="{{ email or '' }}"
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- PASSWORD -->
+                    <div class="form-group">
+
+                        <label for="password">
+                            Password
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <span class="input-icon">🔒</span>
+
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Enter your password"
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- OPTIONS -->
+                    <div class="login-options">
+
+                        <label class="remember-me">
+
+                            <input type="checkbox">
+
+                            <span>Remember me</span>
+
+                        </label>
+
+                        <a href="/forgot-password" class="forgot-password">Forgot password?</a>
+                    </div>
+
+
+                    <!-- LOGIN BUTTON -->
+                    <button type="submit" class="login-btn">
+                        Login
+                    </button>
+
+                </form>
+
+
+                <div class="login-divider">
+                    <span>New to ProjectPilot?</span>
+                </div>
+
+
+                <a href="/" class="create-account-btn">
+                    Create an Account
+                </a>
+
+
+                <div class="back-home">
+                    <a href="/">← Back to Home</a>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

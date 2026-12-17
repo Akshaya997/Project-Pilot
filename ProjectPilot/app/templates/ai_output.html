@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ output_type }} | ProjectPilot</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+
+        <div class="logo">
+            ProjectPilot
+        </div>
+
+        <div class="nav-links">
+
+            <a href="/">
+                Home
+            </a>
+
+            <a href="/dashboard">
+                Dashboard
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- AI Output Page -->
+    <main class="ai-output-page">
+
+        <div class="ai-output-container">
+
+
+            <!-- Back -->
+            <a href="/project/{{ project.id }}"
+               class="workspace-back">
+
+                ← Back to Workspace
+
+            </a>
+
+
+            <!-- Header -->
+            <section class="ai-output-header">
+
+                <div class="ai-output-icon">
+                    🤖
+                </div>
+
+                <div>
+
+                    <span class="workspace-label">
+                        PROJECTPILOT AI AGENT
+                    </span>
+
+                    <h1>
+                        {{ output_type }}
+                    </h1>
+
+                    <p>
+                        {{ project.project_title }}
+                    </p>
+
+                </div>
+
+            </section>
+            
+
+
+            <!-- AI Result -->
+            <section class="ai-result-card">
+
+                <div class="ai-result-top">
+
+                    <div>
+
+                        <span class="result-label">
+                            AI GENERATED OUTPUT
+                        </span>
+
+                        <h2>
+                            {{ output_type }}
+                        </h2>
+
+                    </div>
+
+
+                    <button type="button"
+                            class="copy-output-btn"
+                            onclick="copyOutput()">
+
+                        📋 Copy
+
+                    </button>
+
+                </div>
+
+
+                <!-- Output Content -->
+                <div class="ai-result-content" id="aiOutput">
+
+    {% for line in content.split('\n') %}
+
+        {% if line.strip() %}
+
+            {% if line.strip().startswith('###') %}
+
+                <h3 class="ai-section-heading">
+                    {{ line.replace('###', '').strip() }}
+                </h3>
+
+            {% elif line.strip().startswith('##') %}
+
+                <h2 class="ai-main-heading">
+                    {{ line.replace('##', '').strip() }}
+                </h2>
+
+            {% elif line.strip().startswith('#') %}
+
+                <h2 class="ai-main-heading">
+                    {{ line.replace('#', '').strip() }}
+                </h2>
+
+            {% elif line.strip().startswith('1.') or
+                  line.strip().startswith('2.') or
+                  line.strip().startswith('3.') or
+                  line.strip().startswith('4.') or
+                  line.strip().startswith('5.') or
+                  line.strip().startswith('6.') or
+                  line.strip().startswith('7.') or
+                  line.strip().startswith('8.') or
+                  line.strip().startswith('9.') %}
+
+                <h3 class="ai-section-heading">
+                    {{ line.strip() }}
+                </h3>
+
+            {% elif line.strip()[0:3].replace('.', '').isdigit() and
+                  line.strip()[1:2] == '.' %}
+
+                <h4 class="ai-sub-heading">
+                    {{ line.strip() }}
+                </h4>
+
+            {% else %}
+
+                <p class="ai-content-text">
+                    {{ line.strip() }}
+                </p>
+
+            {% endif %}
+
+        {% endif %}
+
+    {% endfor %}
+
+</div>
+
+            </section>
+
+
+            <!-- Bottom Action -->
+            <div class="ai-output-actions">
+
+                <a href="/project/{{ project.id }}"
+                   class="back-workspace-btn">
+
+                    ← Back to Workspace
+
+                </a>
+
+            </div>
+
+
+        </div>
+
+    </main>
+
+
+    <!-- Copy Script -->
+    <script>
+
+        function copyOutput() {
+
+            const output =
+                document.getElementById("aiOutput").innerText;
+
+            navigator.clipboard.writeText(output)
+                .then(function () {
+
+                    alert("AI output copied successfully!");
+
+                })
+                .catch(function () {
+
+                    alert("Unable to copy output.");
+
+                });
+
+        }
+
+    </script>
+
+</body>
+
+</html>
